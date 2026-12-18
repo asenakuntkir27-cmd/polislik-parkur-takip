@@ -1,0 +1,50 @@
+@model IEnumerable<PolislikParkurTakip.Models.ParkurEtap>
+
+@{
+    ViewData["Title"] = "Parkur Etapları";
+    string seciliKurum = ViewBag.SeciliKurum as string ?? "Polislik";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Parkur Etapları</h2>
+        <a asp-action="Create" asp-route-kurum="@seciliKurum" class="btn btn-success">+ Yeni Etap Ekle</a>
+    </div>
+
+    <div class="btn-group mb-4">
+        <a asp-action="Index" asp-route-kurum="Polislik" class="btn @(seciliKurum == "Polislik" ? "btn-primary fw-bold" : "btn-outline-primary")">Polislik (7 Etap)</a>
+        <a asp-action="Index" asp-route-kurum="Jandarma" class="btn @(seciliKurum == "Jandarma" ? "btn-success fw-bold" : "btn-outline-success")">Jandarma (8 Etap)</a>
+        <a asp-action="Index" asp-route-kurum="TSK (MSÜ)" class="btn @(seciliKurum == "TSK (MSÜ)" ? "btn-warning fw-bold" : "btn-outline-warning")">TSK / MSÜ (FYT)</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card shadow-sm h-100">
+                    @if (!string.IsNullOrEmpty(item.ResimYolu))
+                    {
+                        <img src="@item.ResimYolu" class="card-img-top" alt="@item.EtapAdi" style="height: 220px; object-fit: cover;">
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-dark">@item.SiraNo. Etap</span>
+                            <span class="badge bg-danger">İdeal: @item.IdealSure sn</span>
+                        </div>
+                        <h5 class="card-title text-primary">@item.EtapAdi</h5>
+                        <p class="card-text text-muted small">@item.Aciklama</p>
+                        @if (!string.IsNullOrWhiteSpace(item.CezaBilgisi))
+                        {
+                            <p class="small text-danger mb-3"><strong>Ceza:</strong> @item.CezaBilgisi</p>
+                        }
+                        <div class="mt-auto d-flex justify-content-between">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm">Detay</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Sil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,35 @@
+@model PolislikParkurTakip.Models.Ogrenci
+
+@{
+    ViewData["Title"] = "Öğrenci Detayı";
+}
+
+<div class="container mt-4" style="max-width: 520px;">
+    <h2>Öğrenci Kart Detayı</h2>
+    <hr />
+
+    <div class="card shadow">
+        @if (!string.IsNullOrEmpty(Model.ResimYolu))
+        {
+            <img src="@Model.ResimYolu" class="card-img-top" alt="@Model.AdSoyad" style="height: 300px; object-fit: cover;">
+        }
+        <div class="card-body">
+            <h3 class="card-title text-primary">@Model.AdSoyad</h3>
+            <p class="mb-2"><span class="badge bg-primary">@Model.Kurum</span> <span class="badge bg-info text-dark">@Model.Cinsiyet</span></p>
+            <p class="card-text mb-1"><strong>Kayıt Tarihi:</strong> @Model.KayitTarihi.ToString("dd.MM.yyyy")</p>
+            <p class="card-text mb-1"><strong>Ham Süre:</strong> @Model.GuncelSure.ToString("0.00") sn</p>
+            <p class="card-text mb-1"><strong>Ceza Süresi:</strong> +@Model.CezaSuresi.ToString("0.00") sn</p>
+            <p class="card-text mb-1"><strong>Hedef Süre:</strong> @Model.HedefSure.ToString("0.00") sn</p>
+            <p class="card-text mt-2">
+                <strong>Net Süre:</strong> <span class="badge bg-secondary fs-6">@Model.NetSure.ToString("0.00") sn</span>
+                <span class="badge @(Model.Durum == "Geçti" ? "bg-success" : "bg-danger") fs-6 ms-1">@Model.Durum</span>
+            </p>
+            <p class="text-muted small">Geçme Barajı: @Model.BarajSuresi.ToString("0.00") sn</p>
+
+            <div class="d-flex justify-content-between mt-3">
+                <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model PolislikParkurTakip.Models.Ceza
+
+@{
+    ViewData["Title"] = "Ceza Güncelle";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h3>Ceza Kuralını Güncelle</h3>
+    <form asp-action="Edit" enctype="multipart/form-data" method="post" class="card p-4 shadow-sm">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ResimYolu" />
+
+        <div class="mb-3">
+            <label asp-for="Kurum" class="form-label fw-bold"></label>
+            <select asp-for="Kurum" class="form-select">
+                <option value="Polislik">Polislik</option>
+                <option value="Jandarma">Jandarma</option>
+                <option value="TSK (MSÜ)">TSK (MSÜ)</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CezaNedeni" class="form-label fw-bold"></label>
+            <input asp-for="CezaNedeni" class="form-control" />
+            <span asp-validation-for="CezaNedeni" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CezaSuresi" class="form-label fw-bold"></label>
+            <input asp-for="CezaSuresi" type="number" min="0" max="60" class="form-control" />
+            <span asp-validation-for="CezaSuresi" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="form-label fw-bold"></label>
+            <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Aciklama" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-bold">Yeni Görsel (İsteğe Bağlı)</label>
+            <input type="file" name="resimDosyasi" class="form-control" accept="image/*" />
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">Güncelle</button>
+            <a asp-action="Index" asp-route-kurum="@Model.Kurum" class="btn btn-secondary">İptal</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

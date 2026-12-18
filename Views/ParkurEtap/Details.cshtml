@@ -1,0 +1,39 @@
+@model PolislikParkurTakip.Models.ParkurEtap
+
+@{
+    ViewData["Title"] = "Etap Detayı";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Etap Kart Detayı</h2>
+    <hr />
+
+    <div class="card shadow border-0 overflow-hidden">
+        @if (!string.IsNullOrEmpty(Model.ResimYolu))
+        {
+            <img src="@Model.ResimYolu" class="card-img-top w-100" alt="@Model.EtapAdi" style="height: 280px; object-fit: cover;">
+        }
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="card-title text-primary mb-0">
+                    @(Model.SiraNo > 0 ? $"{Model.SiraNo}. " : "")@Model.EtapAdi
+                </h3>
+                <span class="badge bg-danger fs-6">İdeal: @Model.IdealSure sn</span>
+            </div>
+
+            <p class="card-text mt-3">@Model.Aciklama</p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.CezaBilgisi))
+            {
+                <div class="alert alert-warning mt-3 mb-3">
+                    <strong>Ceza / Kural Bilgisi:</strong> @Model.CezaBilgisi
+                </div>
+            }
+
+            <div class="d-flex justify-content-between mt-3">
+                <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

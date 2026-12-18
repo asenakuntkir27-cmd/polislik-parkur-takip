@@ -1,0 +1,72 @@
+@model PolislikParkurTakip.Models.Istek
+
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="fw-bold text-primary">İletişim</h2>
+    <hr />
+
+    @if (TempData["BasariMesaji"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["BasariMesaji"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card p-4 shadow-sm h-100">
+                <h5 class="mb-3">İletişim Bilgileri</h5>
+                <p class="mb-2"><strong>Birim:</strong> Askeri &amp; Polis Parkur Koordinatörlüğü</p>
+                <p class="mb-2"><strong>E-Posta:</strong> iletisim@parkurtakip.local</p>
+                <p class="mb-2"><strong>Çalışma Saatleri:</strong> Pzt - Cmt | 08:00 - 20:00</p>
+                <p class="mb-0"><strong>Kapsam:</strong> Polislik, Jandarma, TSK (MSÜ)</p>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card p-4 shadow-sm">
+                <h5 class="mb-3">Bize Mesaj Gönderin</h5>
+                <form asp-action="Iletisim" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="AdSoyad" class="form-label fw-bold"></label>
+                        <input asp-for="AdSoyad" class="form-control" placeholder="Örn: Ahmet Yılmaz" />
+                        <span asp-validation-for="AdSoyad" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-bold"></label>
+                        <input asp-for="Email" class="form-control" placeholder="ornek@eposta.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Kategori" class="form-label fw-bold"></label>
+                        <select asp-for="Kategori" class="form-select">
+                            <option value="Yeni Özellik Talebi">Yeni Özellik Talebi</option>
+                            <option value="Hata / Kusur Bildirimi">Hata / Kusur Bildirimi</option>
+                            <option value="Genel Öneri">Genel Öneri</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Mesaj" class="form-label fw-bold"></label>
+                        <textarea asp-for="Mesaj" class="form-control" rows="3" placeholder="Görüş veya talebinizi yazın..."></textarea>
+                        <span asp-validation-for="Mesaj" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

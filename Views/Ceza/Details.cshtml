@@ -1,0 +1,28 @@
+@model PolislikParkurTakip.Models.Ceza
+
+@{
+    ViewData["Title"] = "Ceza Detayı";
+}
+
+<div class="container mt-4" style="max-width: 520px;">
+    <h2>Ceza Kart Detayı</h2>
+    <hr />
+
+    <div class="card shadow">
+        @if (!string.IsNullOrEmpty(Model.ResimYolu))
+        {
+            <img src="@Model.ResimYolu" class="card-img-top" alt="@Model.CezaNedeni" style="height: 250px; object-fit: cover;">
+        }
+        <div class="card-body">
+            <span class="badge bg-dark mb-2">@Model.Kurum</span>
+            <h4 class="card-title text-danger">@Model.CezaNedeni</h4>
+            <p class="card-text">@Model.Aciklama</p>
+            <p class="card-text"><strong>Ceza Süresi:</strong> <span class="badge bg-danger">+@Model.CezaSuresi sn</span></p>
+
+            <div class="d-flex justify-content-between mt-3">
+                <a asp-action="Index" asp-route-kurum="@Model.Kurum" class="btn btn-secondary">Listeye Dön</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

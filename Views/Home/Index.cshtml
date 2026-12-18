@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="bg-primary text-white p-4 p-md-5 rounded-3 mb-4 shadow-sm">
+    <span class="badge bg-warning text-dark mb-2">POMEM • PMYO • PAEM • İGF • JANDARMA • TSK (MSÜ)</span>
+    <h1 class="display-6 fw-bold">Askeri &amp; Polis Parkur Takip Portalı</h1>
+    <p class="lead mb-4">
+        Adayların parkur sürelerini, ceza saniyelerini, etap kurallarını ve başarı sıralamalarını tek yerden takip edin.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Ogrenci" asp-action="Index" class="btn btn-light fw-bold">Öğrenci Listesi</a>
+        <a asp-controller="Home" asp-action="Leaderboard" class="btn btn-warning fw-bold">Sıralama Listesi</a>
+        <a asp-controller="Ogrenci" asp-action="Create" class="btn btn-success fw-bold">+ Yeni Öğrenci Ekle</a>
+        <a asp-controller="ParkurEtap" asp-action="Index" class="btn btn-outline-light">Parkur Etapları</a>
+        <a asp-controller="Ceza" asp-action="Index" class="btn btn-outline-light">Ceza Kuralları</a>
+    </div>
+</div>
+
+<h3 class="fw-bold mb-3">Kurumlar ve Geçme Barajları</h3>
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-top border-4 border-primary">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-primary fw-bold">Polislik (7 İstasyon)</h5>
+                <p class="small text-muted">POMEM, PMYO, PAEM ve İGF sınavları 7 istasyonlu engelli parkurdan oluşur.</p>
+                <ul class="small mb-3">
+                    <li><strong>POMEM / PAEM:</strong> Erkek 48.99 sn | Kadın 50.99 sn</li>
+                    <li><strong>PMYO:</strong> Erkek 48.99 sn | Kadın 51.99 sn</li>
+                    <li><strong>İGF:</strong> Erkek 49.99 sn | Kadın 51.99 sn</li>
+                </ul>
+                <a asp-controller="ParkurEtap" asp-action="Index" asp-route-kurum="Polislik" class="btn btn-outline-primary btn-sm mt-auto">Etapları Gör</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-top border-4 border-success">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-success fw-bold">Jandarma (8 İstasyon)</h5>
+                <p class="small text-muted">Klasik 7 etaba ek olarak 8. koordinasyon ve bitiş deparı uygulanır.</p>
+                <ul class="small mb-3">
+                    <li><strong>JSGA - JAMYO:</strong> Erkek 56.99 sn | Kadın 61.99 sn</li>
+                    <li><strong>Uzman Erbaş:</strong> Erkek 65.99 sn (Kadın alımı yok)</li>
+                </ul>
+                <a asp-controller="ParkurEtap" asp-action="Index" asp-route-kurum="Jandarma" class="btn btn-outline-success btn-sm mt-auto">Etapları Gör</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-top border-4 border-warning">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-dark fw-bold">TSK / MSÜ (FYT)</h5>
+                <p class="small text-muted">Engel parkuru yerine 400m koşu, 1 dakika mekik ve 1 dakika şınav uygulanır.</p>
+                <ul class="small mb-3">
+                    <li><strong>Erkek Barajı:</strong> 84.00 sn (Tam puan: 60.00 sn)</li>
+                    <li><strong>Kadın Barajı:</strong> 104.00 sn (Tam puan: 80.00 sn)</li>
+                </ul>
+                <a asp-controller="ParkurEtap" asp-action="Index" asp-route-kurum="TSK (MSÜ)" class="btn btn-outline-dark btn-sm mt-auto">İstasyonları Gör</a>
+            </div>
+        </div>
+    </div>
+</div>

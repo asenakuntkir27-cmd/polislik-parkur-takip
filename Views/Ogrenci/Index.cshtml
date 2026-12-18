@@ -1,0 +1,67 @@
+@model List<PolislikParkurTakip.Models.Ogrenci>
+
+@{
+    ViewData["Title"] = "Öğrenci Süreleri";
+    string? seciliKurum = ViewBag.SeciliKurum as string;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Öğrenci Parkur Süreleri</h2>
+        <a asp-action="Create" class="btn btn-primary">+ Yeni Öğrenci Ekle</a>
+    </div>
+
+    <div class="btn-group mb-3">
+        <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(seciliKurum) ? "btn-dark" : "btn-outline-dark")">Tümü</a>
+        <a asp-action="Index" asp-route-kurum="Polislik" class="btn btn-sm @(seciliKurum == "Polislik" ? "btn-primary" : "btn-outline-primary")">Polislik</a>
+        <a asp-action="Index" asp-route-kurum="Jandarma" class="btn btn-sm @(seciliKurum == "Jandarma" ? "btn-success" : "btn-outline-success")">Jandarma</a>
+        <a asp-action="Index" asp-route-kurum="TSK" class="btn btn-sm @(seciliKurum == "TSK" ? "btn-warning" : "btn-outline-warning")">TSK (MSÜ)</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>Kurum / Branş</th>
+                        <th>Cinsiyet</th>
+                        <th>Ham Süre</th>
+                        <th>Ceza</th>
+                        <th>Net Süre</th>
+                        <th>Durum</th>
+                        <th class="text-center">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.AdSoyad</td>
+                            <td>@item.Kurum</td>
+                            <td>@item.Cinsiyet</td>
+                            <td>@item.GuncelSure.ToString("0.00") sn</td>
+                            <td>+@item.CezaSuresi.ToString("0.00") sn</td>
+                            <td><span class="badge bg-secondary">@item.NetSure.ToString("0.00") sn</span></td>
+                            <td>
+                                @if (item.Durum == "Geçti")
+                                {
+                                    <span class="badge bg-success">Geçti</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@item.Durum</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detay</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Düzenle</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

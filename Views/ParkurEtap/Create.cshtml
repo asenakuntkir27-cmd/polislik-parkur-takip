@@ -1,0 +1,65 @@
+@model PolislikParkurTakip.Models.ParkurEtap
+
+@{
+    ViewData["Title"] = "Yeni Etap Ekle";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Yeni Parkur Etabı Ekle</h2>
+    <hr />
+
+    <form asp-action="Create" enctype="multipart/form-data" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Kurum" class="form-label fw-bold"></label>
+            <select asp-for="Kurum" class="form-select">
+                <option value="Polislik">Polislik</option>
+                <option value="Jandarma">Jandarma</option>
+                <option value="TSK (MSÜ)">TSK (MSÜ)</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="SiraNo" class="form-label fw-bold"></label>
+            <input asp-for="SiraNo" type="number" min="1" class="form-control" placeholder="Örn: 1" />
+            <span asp-validation-for="SiraNo" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="EtapAdi" class="form-label fw-bold"></label>
+            <input asp-for="EtapAdi" class="form-control" placeholder="Örn: Slalom Koşusu" />
+            <span asp-validation-for="EtapAdi" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="form-label fw-bold"></label>
+            <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Aciklama" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CezaBilgisi" class="form-label fw-bold"></label>
+            <textarea asp-for="CezaBilgisi" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="CezaBilgisi" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IdealSure" class="form-label fw-bold"></label>
+            <input asp-for="IdealSure" class="form-control" placeholder="Örn: 4,5" />
+            <span asp-validation-for="IdealSure" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Etap Görseli</label>
+            <input type="file" name="resimDosyasi" class="form-control" accept="image/*" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
