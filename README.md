@@ -6,11 +6,6 @@
 ![SQL Server Express](https://img.shields.io/badge/SQL%20Server-Express-CC2927?style=flat-square)
 ![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square)
 
-## Proje Demo Videosu
-
-Projenin ekran akışlarını ve temel kullanım senaryolarını içeren sunum videosu (varsa) aşağıdadır:
-
-[Proje Demo Videosu (Bağlantı Eklenecek)](#)
 
 ## Proje Hakkında
 
